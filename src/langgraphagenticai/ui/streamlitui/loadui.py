@@ -22,17 +22,22 @@ class LoadStreamlitUI:
             # LLM Selection
             self.user_controls['selected_llm'] = st.selectbox("Select LLM", llm_options)
 
-            if self.user_controls['selected_llm'] == 'Groq':
-                # Model Selection for Groq
-                model_options = self.config.get_groq_model_options()
-                self.user_controls['selected_groq_model'] = st.selectbox("Select Model", model_options)
-                self.user_controls["GROQ_API_KEY"] = st.session_state["GROQ_API_KEY"] = st.text_input("API Key", type = "password")
-                # Validate API Key
-                if not self.user_controls["GROQ_API_KEY"]:
-                    st.warning("Please enter your Groq API Key to proceed. Don't have one? Get it from https://console.groq.com/keys")
-                    st.stop()
-
             # Use Case Selection
             self.user_controls['selected_usecase'] = st.selectbox("Select Use Case", usecase_options)
 
-        return self.user_controls
+            if self.user_controls["selected_llm"] == "Groq":
+                ## Model Selection
+                model_options = self.config.get_groq_model_options()
+                self.user_controls['selected_groq_model'] = st.selectbox("Select Model", model_options)
+                self.user_controls["GROQ_API_KEY"] = st.text_input("API Key", type="password", key="GROQ_API_KEY")
+                ## Validate API Key
+                if not self.user_controls["GROQ_API_KEY"]:
+                    st.warning("Please enter your Groq API Key to proceed. Don't have one? Get it from https://console.groq.com/keys")
+
+            if self.user_controls['selected_usecase'] == "Chatbot with Web":
+                self.user_controls["TAVILY_API_KEY"] = st.text_input("TAVILY API KEY", type="password", key = "TAVILY_API_KEY")
+                if not self.user_controls["TAVILY_API_KEY"]:
+                    st.warning("Please enter your TAVILY API Key to proceed. Don't have one?  Get it from https://app.tavily.com/home")
+
+
+            return self.user_controls

@@ -6,7 +6,7 @@ from src.langgraphagenticai.ui.streamlitui.display_result import DisplayResultSt
 
 def load_langgraph_agenticai_app():
     """
-    Loads and runs the LanngGraph AGgentic AI application with sStreamlit UI. 
+    Loads and runs the LanngGraph AGgentic AI application with Streamlit UI. 
     This function initializes the Streamlit UI, handles user input, configures the LLM model,
     sets up the graph based on the selected use case, and displays the output while
     implementing exception handling for robustness.
@@ -42,7 +42,8 @@ def load_langgraph_agenticai_app():
 
             graph_builder = GraphBuilder(model)
             try:
-                graph = graph_builder.setup_graph(usecase)
+                tavily_api_key = user_input.get("TAVILY_API_KEY")
+                graph = graph_builder.setup_graph(usecase, tavily_api_key=tavily_api_key)
                 DisplayResultStreamlit(usecase,graph,user_message).display_result_on_ui()
             except Exception as e:
                 st.error(f"Error setting up the graph: {e}")
